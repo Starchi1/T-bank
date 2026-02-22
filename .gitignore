@@ -2,7 +2,7 @@
 *.jar
 *.war
 *.ear
-
+.env
 ### Maven ###
 target/
 pom.xml.tag
