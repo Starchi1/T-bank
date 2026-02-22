@@ -7,8 +7,10 @@ import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
+@Slf4j
 @Component
 @RequiredArgsConstructor
 public class TelegramUpdatesListener implements UpdatesListener {
@@ -18,18 +20,24 @@ public class TelegramUpdatesListener implements UpdatesListener {
 
     @PostConstruct
     public void start() {
+        log.info("telegram_updates_listener_start");
         bot.setUpdatesListener(this);
     }
 
     @PreDestroy
     public void stop() {
+        log.info("telegram_updates_listener_stop");
         bot.removeGetUpdatesListener();
     }
 
     @Override
     public int process(List<Update> updates) {
         for (var update : updates) {
-            handler.handle(update);
+            try {
+                handler.handle(update);
+            } catch (Exception e) {
+                log.error("telegram_update_handle_error", e);
+            }
         }
         return CONFIRMED_UPDATES_ALL;
     }

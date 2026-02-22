@@ -1,0 +1,29 @@
+package backend.academy.linktracker.bot;
+
+import com.pengrad.telegrambot.TelegramBot;
+import com.pengrad.telegrambot.model.BotCommand;
+import com.pengrad.telegrambot.request.SetMyCommands;
+import jakarta.annotation.PostConstruct;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Component;
+
+@Slf4j
+@Component
+@RequiredArgsConstructor
+public class TelegramCommandsRegistrar {
+
+    private final TelegramBot bot;
+
+    @PostConstruct
+    public void registerCommands() {
+        log.info("telegram_commands_register_start");
+
+        var request =
+                new SetMyCommands(new BotCommand("/start", "Начало работы"), new BotCommand("/help", "Список команд"));
+
+        var response = bot.execute(request);
+
+        log.info("telegram_commands_register_done ok={}", response != null && response.isOk());
+    }
+}
