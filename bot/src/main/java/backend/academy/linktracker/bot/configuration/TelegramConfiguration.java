@@ -13,8 +13,8 @@ public class TelegramConfiguration {
         String apiUrl = normalizeApiUrl(properties.getUrl());
 
         var builder = new TelegramBot.Builder(properties.getToken())
-            .apiUrl(apiUrl)
-            .updateListenerSleep(properties.getUpdateListenerSleep().toMillis());
+                .apiUrl(apiUrl)
+                .updateListenerSleep(properties.getUpdateListenerSleep().toMillis());
 
         if (properties.isDebug()) {
             builder.debug();
