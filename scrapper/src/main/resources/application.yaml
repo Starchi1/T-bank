@@ -1,13 +1,5 @@
-server:
-  port: 8081
-
 spring:
   application:
     name: scrapper
-
-app:
-  stackoverflow:
-    key: ${APP_STACKOVERFLOW_KEY}
-    access-token: ${APP_STACKOVERFLOW_ACCESS_KEY}
-  github:
-    token: ${APP_GITHUB_TOKEN}
+  config:
+    import: optional:file:.env[.properties],optional:file:../.env[.properties]

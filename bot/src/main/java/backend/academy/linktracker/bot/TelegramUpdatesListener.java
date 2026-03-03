@@ -21,7 +21,11 @@ public class TelegramUpdatesListener implements UpdatesListener {
     @PostConstruct
     public void start() {
         log.info("telegram_updates_listener_start");
-        bot.setUpdatesListener(this);
+        try {
+            bot.setUpdatesListener(this);
+        } catch (Exception e) {
+            log.warn("telegram_updates_listener_start_failed (ignored)", e);
+        }
     }
 
     @PreDestroy

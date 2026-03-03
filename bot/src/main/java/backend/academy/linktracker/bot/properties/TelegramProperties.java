@@ -1,6 +1,7 @@
 package backend.academy.linktracker.bot.properties;
 
 import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import java.time.Duration;
 import java.time.temporal.ChronoUnit;
 import lombok.EqualsAndHashCode;
@@ -22,7 +23,11 @@ public class TelegramProperties {
     @NotEmpty
     private String token;
 
+    @NotEmpty
+    private String url = "https://api.telegram.org";
+
     @DurationUnit(ChronoUnit.MILLIS)
+    @NotNull
     private Duration updateListenerSleep = Duration.ofSeconds(1);
 
     private boolean debug;

@@ -19,11 +19,15 @@ public class TelegramCommandsRegistrar {
     public void registerCommands() {
         log.info("telegram_commands_register_start");
 
-        var request =
-                new SetMyCommands(new BotCommand("/start", "Начало работы"), new BotCommand("/help", "Список команд"));
-
-        var response = bot.execute(request);
-
-        log.info("telegram_commands_register_done ok={}", response != null && response.isOk());
+        var request = new SetMyCommands(
+            new BotCommand("/start", "Начало работы"),
+            new BotCommand("/help", "Список команд")
+        );
+        try {
+            var response = bot.execute(request);
+            log.info("telegram_commands_register_done ok={}", response != null && response.isOk());
+        } catch (Exception e) {
+            log.warn("telegram_commands_register_failed (ignored)", e);
+        }
     }
 }
