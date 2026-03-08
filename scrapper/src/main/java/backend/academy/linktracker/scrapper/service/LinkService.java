@@ -8,7 +8,6 @@ import backend.academy.linktracker.scrapper.api.error.BadRequestException;
 import backend.academy.linktracker.scrapper.api.error.ConflictException;
 import backend.academy.linktracker.scrapper.api.error.NotFoundException;
 import backend.academy.linktracker.scrapper.external.LinkMetadataService;
-import backend.academy.linktracker.scrapper.external.LinkParser;
 import backend.academy.linktracker.scrapper.store.InMemoryStore;
 import backend.academy.linktracker.scrapper.store.LinkEntry;
 import backend.academy.linktracker.scrapper.store.LinkMeta;
@@ -28,7 +27,6 @@ public class LinkService {
     private final InMemoryStore store;
     private final ChatService chatService;
     private final LinkMetadataService metadataService;
-    private final LinkParser parser;
 
     public ListLinksResponse list(long chatId) {
         chatService.ensureExists(chatId);
@@ -54,8 +52,6 @@ public class LinkService {
         if (entry.chatIds.contains(chatId)) {
             throw new ConflictException("Ссылка уже отслеживается");
         }
-
-        entry.kind = parser.kind(uri);
 
         List<String> tags = req.tags() == null ? List.of() : req.tags();
         List<String> filters = req.filters() == null ? List.of() : req.filters();
