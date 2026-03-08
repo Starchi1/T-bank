@@ -103,12 +103,12 @@ public class TelegramCommandHandler {
                     if (tagFilter != null) {
                         String tf = tagFilter.toLowerCase(Locale.ROOT);
                         links = links.stream()
-                            .filter(l -> l.tags() != null
-                                && l.tags().stream()
-                                .anyMatch(t -> t != null
-                                    && t.toLowerCase(Locale.ROOT)
-                                    .equals(tf)))
-                            .toList();
+                                .filter(l -> l.tags() != null
+                                        && l.tags().stream()
+                                                .anyMatch(t -> t != null
+                                                        && t.toLowerCase(Locale.ROOT)
+                                                                .equals(tf)))
+                                .toList();
                     }
 
                     if (links.isEmpty()) {
@@ -203,8 +203,8 @@ public class TelegramCommandHandler {
             URI uri = URI.create(s.trim());
             String scheme = uri.getScheme();
             return scheme != null
-                && (scheme.equalsIgnoreCase("http") || scheme.equalsIgnoreCase("https"))
-                && uri.getHost() != null;
+                    && (scheme.equalsIgnoreCase("http") || scheme.equalsIgnoreCase("https"))
+                    && uri.getHost() != null;
         } catch (Exception e) {
             return false;
         }
@@ -216,9 +216,9 @@ public class TelegramCommandHandler {
             return Collections.emptyList();
         }
         return Arrays.stream(t.split(","))
-            .map(String::trim)
-            .filter(x -> !x.isBlank())
-            .distinct()
-            .toList();
+                .map(String::trim)
+                .filter(x -> !x.isBlank())
+                .distinct()
+                .toList();
     }
 }

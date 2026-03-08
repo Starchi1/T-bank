@@ -43,7 +43,7 @@ public class LinkUpdateScheduler {
                 }
 
                 botClient.postUpdate(new LinkUpdate(
-                    entry.id, entry.url.toString(), "Изменения обнаружены (заглушка уведомления).", chatIds));
+                        entry.id, entry.url.toString(), "Изменения обнаружены (заглушка уведомления).", chatIds));
 
                 log.info("link_updated_notified url={} chats={}", entry.url, chatIds.size());
             } catch (Exception e) {
