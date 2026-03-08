@@ -13,3 +13,6 @@ app:
     url: ${APP_TELEGRAM_URL:https://api.telegram.org}
     update-listener-sleep: ${APP_TELEGRAM_UPDATE_LISTENER_SLEEP:1s}
     debug: ${APP_TELEGRAM_DEBUG:false}
+
+  scrapper:
+    base-url: ${APP_SCRAPPER_BASE_URL:http://localhost:8081}

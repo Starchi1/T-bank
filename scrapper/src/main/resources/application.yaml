@@ -1,5 +1,22 @@
+server:
+  port: 8081
+
 spring:
   application:
     name: scrapper
   config:
     import: optional:file:.env[.properties],optional:file:../.env[.properties]
+
+app:
+  bot:
+    base-url: ${APP_BOT_BASE_URL:http://localhost:8080}
+
+  scheduler:
+    interval: ${APP_SCHEDULER_INTERVAL:PT30S}
+
+  github:
+    token: ${APP_GITHUB_TOKEN}
+
+  stackoverflow:
+    key: ${APP_STACKOVERFLOW_KEY}
+    access-token: ${APP_STACKOVERFLOW_ACCESS_TOKEN}
