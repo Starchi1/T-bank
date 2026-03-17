@@ -24,7 +24,7 @@ public class TelegramProperties {
     private String token;
 
     @NotEmpty
-    private String url = "https://api.telegram.org";
+    private String url = "https://api.telegram.org/bot";
 
     @DurationUnit(ChronoUnit.MILLIS)
     @NotNull

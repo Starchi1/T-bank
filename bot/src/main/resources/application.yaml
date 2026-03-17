@@ -10,6 +10,6 @@ spring:
 app:
   telegram:
     token: ${APP_TELEGRAM_TOKEN}
-    url: ${APP_TELEGRAM_URL:https://api.telegram.org}
+    url: ${APP_TELEGRAM_URL:https://api.telegram.org/bot}
     update-listener-sleep: ${APP_TELEGRAM_UPDATE_LISTENER_SLEEP:1s}
     debug: ${APP_TELEGRAM_DEBUG:false}
