@@ -2,5 +2,5 @@ server:
   port: 8082
 
 spring:
-  application:
-    name: ai-agent
+  config:
+    import: optional:file:.env[.properties],optional:file:../.env[.properties]
