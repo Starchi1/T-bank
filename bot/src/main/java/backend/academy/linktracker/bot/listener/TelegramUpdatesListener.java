@@ -1,5 +1,6 @@
-package backend.academy.linktracker.bot;
+package backend.academy.linktracker.bot.listener;
 
+import backend.academy.linktracker.bot.TelegramCommandHandler;
 import com.pengrad.telegrambot.TelegramBot;
 import com.pengrad.telegrambot.UpdatesListener;
 import com.pengrad.telegrambot.model.Update;
@@ -25,8 +26,9 @@ public class TelegramUpdatesListener implements UpdatesListener {
         log.info("telegram_updates_listener_start");
         try {
             bot.setUpdatesListener(this);
+            log.info("telegram_updates_listener_started");
         } catch (Exception e) {
-            log.warn("telegram_updates_listener_start_failed (ignored)", e);
+            throw new IllegalStateException("Failed to start telegram updates listener", e);
         }
     }
 
