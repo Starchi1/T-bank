@@ -4,10 +4,21 @@ server:
 spring:
   application:
     name: scrapper
+  config:
+    import: optional:file:.env[.properties],optional:file:../.env[.properties]
 
 app:
-  stackoverflow:
-    key: ${STACKOVERFLOW_KEY} # Use env variable. DO NOT KEEP TOKEN HERE
-    access-token: ${STACKOVERFLOW_ACCESS_KEY} # Use env variable. DO NOT KEEP TOKEN HERE
+  bot:
+    base-url: ${APP_BOT_BASE_URL:http://localhost:8080}
+
   github:
-    token: ${GITHUB_TOKEN} # Use env variable. DO NOT KEEP TOKEN HERE
+    base-url: ${APP_GITHUB_BASE_URL:https://api.github.com}
+    token: ${APP_GITHUB_TOKEN:}
+
+  stackoverflow:
+    base-url: ${APP_STACKOVERFLOW_BASE_URL:https://api.stackexchange.com/2.3}
+    key: ${APP_STACKOVERFLOW_KEY:}
+    access-token: ${APP_STACKOVERFLOW_ACCESS_TOKEN:}
+
+  scheduler:
+    interval: ${APP_SCHEDULER_INTERVAL:30s}
