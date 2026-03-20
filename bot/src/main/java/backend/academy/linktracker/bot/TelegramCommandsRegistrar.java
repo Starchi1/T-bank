@@ -27,8 +27,8 @@ public class TelegramCommandsRegistrar {
 
         try {
             BotCommand[] botCommands = commands.stream()
-                .map(command -> new BotCommand(command.name(), command.description()))
-                .toArray(BotCommand[]::new);
+                    .map(command -> new BotCommand(command.name(), command.description()))
+                    .toArray(BotCommand[]::new);
 
             var response = bot.execute(new SetMyCommands(botCommands));
 
