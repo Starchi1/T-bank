@@ -27,15 +27,10 @@ public class TelegramCommandsRegistrar {
 
         try {
             BotCommand[] botCommands = commands.stream()
-                    .map(command -> new BotCommand(command.name(), command.description()))
-                    .toArray(BotCommand[]::new);
+                .map(command -> new BotCommand(command.name(), command.description()))
+                .toArray(BotCommand[]::new);
 
             var response = bot.execute(new SetMyCommands(botCommands));
-
-            if (response == null) {
-                log.warn("telegram_commands_register_failed reason=null_response");
-                return;
-            }
 
             log.info("telegram_commands_register_done ok={}", response.isOk());
         } catch (Exception e) {
