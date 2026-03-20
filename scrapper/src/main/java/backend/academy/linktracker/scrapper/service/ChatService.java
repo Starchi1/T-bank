@@ -1,9 +1,8 @@
 package backend.academy.linktracker.scrapper.service;
 
-import backend.academy.linktracker.scrapper.api.error.ConflictException;
-import backend.academy.linktracker.scrapper.api.error.NotFoundException;
-import backend.academy.linktracker.scrapper.store.InMemoryStore;
-import java.util.concurrent.ConcurrentHashMap;
+import backend.academy.linktracker.scrapper.api.error.ChatAlreadyExistsException;
+import backend.academy.linktracker.scrapper.api.error.ChatNotFoundException;
+import backend.academy.linktracker.scrapper.repository.ChatRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -11,27 +10,25 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class ChatService {
 
-    private final InMemoryStore store;
+    private final ChatRepository chatRepository;
 
     public void register(long chatId) {
-        boolean added = store.chats.add(chatId);
-        store.chatToUrls.putIfAbsent(chatId, ConcurrentHashMap.newKeySet());
+        boolean added = chatRepository.add(chatId);
         if (!added) {
-            throw new ConflictException("Чат уже существует");
+            throw new ChatAlreadyExistsException("Чат уже существует");
         }
     }
 
     public void delete(long chatId) {
-        boolean existed = store.chats.remove(chatId);
-        store.chatToUrls.remove(chatId);
-        if (!existed) {
-            throw new NotFoundException("Чат не существует");
+        boolean removed = chatRepository.remove(chatId);
+        if (!removed) {
+            throw new ChatNotFoundException("Чат не существует");
         }
     }
 
     public void ensureExists(long chatId) {
-        if (!store.chats.contains(chatId)) {
-            throw new NotFoundException("Чат не существует");
+        if (!chatRepository.exists(chatId)) {
+            throw new ChatNotFoundException("Чат не существует");
         }
     }
 }

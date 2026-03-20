@@ -17,8 +17,9 @@ import org.springframework.validation.annotation.Validated;
 public class StackoverflowProperties {
 
     @NotEmpty
+    private String baseUrl;
+
     private String key;
 
-    @NotEmpty
     private String accessToken;
 }

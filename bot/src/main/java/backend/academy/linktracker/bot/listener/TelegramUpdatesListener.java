@@ -1,5 +1,6 @@
-package backend.academy.linktracker.bot;
+package backend.academy.linktracker.bot.listener;
 
+import backend.academy.linktracker.bot.TelegramCommandHandler;
 import com.pengrad.telegrambot.TelegramBot;
 import com.pengrad.telegrambot.UpdatesListener;
 import com.pengrad.telegrambot.model.Update;
@@ -13,7 +14,7 @@ import org.springframework.stereotype.Component;
 
 @Slf4j
 @Component
-@Profile("!test")
+@Profile({"dev", "prod"})
 @RequiredArgsConstructor
 public class TelegramUpdatesListener implements UpdatesListener {
 
@@ -23,11 +24,8 @@ public class TelegramUpdatesListener implements UpdatesListener {
     @PostConstruct
     public void start() {
         log.info("telegram_updates_listener_start");
-        try {
-            bot.setUpdatesListener(this);
-        } catch (Exception e) {
-            log.warn("telegram_updates_listener_start_failed (ignored)", e);
-        }
+        bot.setUpdatesListener(this);
+        log.info("telegram_updates_listener_started");
     }
 
     @PreDestroy
@@ -38,13 +36,14 @@ public class TelegramUpdatesListener implements UpdatesListener {
 
     @Override
     public int process(List<Update> updates) {
-        for (var update : updates) {
+        for (Update update : updates) {
             try {
                 handler.handle(update);
             } catch (Exception e) {
                 log.error("telegram_update_handle_error", e);
             }
         }
+
         return CONFIRMED_UPDATES_ALL;
     }
 }

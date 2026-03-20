@@ -24,11 +24,11 @@ public class TelegramProperties {
     private String token;
 
     @NotEmpty
-    private String url = "https://api.telegram.org";
+    private String url;
 
     @DurationUnit(ChronoUnit.MILLIS)
     @NotNull
-    private Duration updateListenerSleep = Duration.ofSeconds(1);
+    private Duration updateListenerSleep;
 
     private boolean debug;
 }
