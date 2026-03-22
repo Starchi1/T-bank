@@ -24,19 +24,25 @@ public class LinksController {
     private final LinkService linkService;
 
     @GetMapping
-    public ResponseEntity<ListLinksResponse> list(@RequestHeader("Tg-Chat-Id") long chatId) {
+    public ResponseEntity<ListLinksResponse> list(
+        @RequestHeader("Tg-Chat-Id") long chatId
+    ) {
         return ResponseEntity.ok(linkService.list(chatId));
     }
 
     @PostMapping
     public ResponseEntity<LinkResponse> add(
-            @RequestHeader("Tg-Chat-Id") long chatId, @Valid @RequestBody AddLinkRequest request) {
+        @RequestHeader("Tg-Chat-Id") long chatId,
+        @Valid @RequestBody AddLinkRequest request
+    ) {
         return ResponseEntity.ok(linkService.add(chatId, request));
     }
 
     @DeleteMapping
     public ResponseEntity<LinkResponse> remove(
-            @RequestHeader("Tg-Chat-Id") long chatId, @Valid @RequestBody RemoveLinkRequest request) {
+        @RequestHeader("Tg-Chat-Id") long chatId,
+        @Valid @RequestBody RemoveLinkRequest request
+    ) {
         return ResponseEntity.ok(linkService.remove(chatId, request));
     }
 }

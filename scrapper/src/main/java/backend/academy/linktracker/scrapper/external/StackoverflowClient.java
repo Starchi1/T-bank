@@ -18,36 +18,42 @@ public class StackoverflowClient {
 
     public StackoverflowClient(StackoverflowProperties properties) {
         this.properties = properties;
-        this.client = RestClient.builder().baseUrl(properties.getBaseUrl()).build();
+        this.client = RestClient.builder()
+            .baseUrl(properties.getBaseUrl())
+            .build();
     }
 
     public Optional<Instant> fetchLastActivity(long questionId) {
         try {
             QuestionResponse response = client.get()
-                    .uri(uriBuilder -> {
-                        var builder = uriBuilder.path("/questions/{id}").queryParam("site", "stackoverflow");
+                .uri(uriBuilder -> {
+                    var builder = uriBuilder
+                        .path("/questions/{id}")
+                        .queryParam("site", "stackoverflow");
 
-                        if (hasText(properties.getKey())) {
-                            builder.queryParam("key", properties.getKey());
-                        }
+                    if (hasText(properties.getKey())) {
+                        builder.queryParam("key", properties.getKey());
+                    }
 
-                        if (hasText(properties.getAccessToken())) {
-                            builder.queryParam("access_token", properties.getAccessToken());
-                        }
+                    if (hasText(properties.getAccessToken())) {
+                        builder.queryParam("access_token", properties.getAccessToken());
+                    }
 
-                        return builder.build(questionId);
-                    })
-                    .retrieve()
-                    .body(QuestionResponse.class);
+                    return builder.build(questionId);
+                })
+                .retrieve()
+                .body(QuestionResponse.class);
 
-            if (response == null || response.items() == null || response.items().isEmpty()) {
+            if (response == null
+                || response.items() == null
+                || response.items().isEmpty()) {
                 return Optional.empty();
             }
 
             long epoch = response.items().getFirst().lastActivityDate();
             return Optional.of(Instant.ofEpochSecond(epoch));
-        } catch (Exception e) {
-            log.warn("so_fetch_failed questionId={}", questionId, e);
+        } catch (Exception exception) {
+            log.warn("so_fetch_failed questionId={}", questionId, exception);
             return Optional.empty();
         }
     }
@@ -57,7 +63,10 @@ public class StackoverflowClient {
     }
 
     private record QuestionResponse(List<Item> items) {
+
         private record Item(
-                @JsonProperty("last_activity_date") long lastActivityDate) {}
+            @JsonProperty("last_activity_date") long lastActivityDate
+        ) {
+        }
     }
 }

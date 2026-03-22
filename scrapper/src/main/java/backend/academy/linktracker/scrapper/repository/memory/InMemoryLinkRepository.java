@@ -1,8 +1,6 @@
 package backend.academy.linktracker.scrapper.repository.memory;
 
 import backend.academy.linktracker.scrapper.repository.LinkRepository;
-import backend.academy.linktracker.scrapper.store.LinkEntry;
-import backend.academy.linktracker.scrapper.store.LinkMeta;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.Collections;

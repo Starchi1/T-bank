@@ -4,10 +4,32 @@ server:
 spring:
   application:
     name: scrapper
+
   config:
     import: optional:file:.env[.properties],optional:file:../.env[.properties]
 
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/linktracker}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:root}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  liquibase:
+    enabled: true
+    change-log: classpath:/migrations/master.xml
+
 app:
+  persistence:
+    access-type: ${APP_PERSISTENCE_ACCESS_TYPE:SQL}
+
   bot:
     base-url: ${APP_BOT_BASE_URL:http://localhost:8080}
 

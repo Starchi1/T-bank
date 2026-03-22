@@ -1,8 +1,7 @@
 package backend.academy.linktracker.scrapper.service;
 
-import backend.academy.linktracker.scrapper.api.error.ChatAlreadyExistsException;
 import backend.academy.linktracker.scrapper.api.error.ChatNotFoundException;
-import backend.academy.linktracker.scrapper.repository.ChatRepository;
+import backend.academy.linktracker.scrapper.domain.repository.ChatRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -13,17 +12,17 @@ public class ChatService {
     private final ChatRepository chatRepository;
 
     public void register(long chatId) {
-        boolean added = chatRepository.add(chatId);
-        if (!added) {
-            throw new ChatAlreadyExistsException("Чат уже существует");
+        if (!chatRepository.exists(chatId)) {
+            chatRepository.create(chatId);
         }
     }
 
     public void delete(long chatId) {
-        boolean removed = chatRepository.remove(chatId);
-        if (!removed) {
+        if (!chatRepository.exists(chatId)) {
             throw new ChatNotFoundException("Чат не существует");
         }
+
+        chatRepository.delete(chatId);
     }
 
     public void ensureExists(long chatId) {

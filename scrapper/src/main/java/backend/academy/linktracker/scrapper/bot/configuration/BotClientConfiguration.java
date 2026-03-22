@@ -12,11 +12,14 @@ import org.springframework.web.service.invoker.HttpServiceProxyFactory;
 public class BotClientConfiguration {
 
     @Bean
-    public BotClient botClient(BotClientProperties props) {
-        RestClient restClient = RestClient.builder().baseUrl(props.getBaseUrl()).build();
+    public BotClient botClient(BotClientProperties properties) {
+        RestClient restClient = RestClient.builder()
+            .baseUrl(properties.getBaseUrl())
+            .build();
 
-        HttpServiceProxyFactory factory = HttpServiceProxyFactory.builderFor(RestClientAdapter.create(restClient))
-                .build();
+        HttpServiceProxyFactory factory = HttpServiceProxyFactory
+            .builderFor(RestClientAdapter.create(restClient))
+            .build();
 
         return factory.createClient(BotClient.class);
     }

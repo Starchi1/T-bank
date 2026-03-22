@@ -21,16 +21,20 @@ public class GithubLinkUpdateSource implements LinkUpdateSource {
 
     @Override
     public Optional<Instant> fetchLastUpdated(URI uri) {
-        return parseGithub(uri).flatMap(ref -> githubClient.fetchUpdatedAt(ref.owner(), ref.repo()));
+        return parseGithub(uri)
+            .flatMap(ref -> githubClient.fetchUpdatedAt(ref.owner(), ref.repo()));
     }
 
     private Optional<GithubRef> parseGithub(URI uri) {
-        if (uri.getHost() == null || !uri.getHost().toLowerCase().endsWith("github.com")) {
+        if (uri.getHost() == null
+            || !uri.getHost().toLowerCase().endsWith("github.com")) {
             return Optional.empty();
         }
 
-        String[] segments =
-                uri.getPath() == null ? new String[0] : uri.getPath().split("/");
+        String[] segments = uri.getPath() == null
+            ? new String[0]
+            : uri.getPath().split("/");
+
         if (segments.length < 3) {
             return Optional.empty();
         }
@@ -49,5 +53,6 @@ public class GithubLinkUpdateSource implements LinkUpdateSource {
         return Optional.of(new GithubRef(owner, repo));
     }
 
-    private record GithubRef(String owner, String repo) {}
+    private record GithubRef(String owner, String repo) {
+    }
 }

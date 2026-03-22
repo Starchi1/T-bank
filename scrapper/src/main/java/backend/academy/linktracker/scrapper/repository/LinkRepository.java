@@ -1,7 +1,5 @@
 package backend.academy.linktracker.scrapper.repository;
 
-import backend.academy.linktracker.scrapper.store.LinkEntry;
-import backend.academy.linktracker.scrapper.store.LinkMeta;
 import java.net.URI;
 import java.util.List;
 import java.util.Optional;

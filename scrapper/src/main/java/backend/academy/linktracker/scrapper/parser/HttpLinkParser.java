@@ -12,18 +12,18 @@ public class HttpLinkParser {
             URI uri = URI.create(rawValue.trim());
             String scheme = uri.getScheme();
 
-            if (scheme == null || (!scheme.equalsIgnoreCase("http") && !scheme.equalsIgnoreCase("https"))) {
-                throw new BadRequestException("Некорректная ссылка");
-            }
+            boolean validScheme = scheme != null
+                && ("http".equalsIgnoreCase(scheme)
+                || "https".equalsIgnoreCase(scheme));
 
-            if (uri.getHost() == null) {
+            if (!validScheme || uri.getHost() == null) {
                 throw new BadRequestException("Некорректная ссылка");
             }
 
             return uri;
-        } catch (BadRequestException e) {
-            throw e;
-        } catch (Exception e) {
+        } catch (BadRequestException exception) {
+            throw exception;
+        } catch (Exception exception) {
             throw new BadRequestException("Некорректная ссылка");
         }
     }
