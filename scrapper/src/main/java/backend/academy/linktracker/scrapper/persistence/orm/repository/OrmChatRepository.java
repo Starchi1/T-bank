@@ -10,11 +10,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 @RequiredArgsConstructor
-@ConditionalOnProperty(
-    prefix = "app.persistence",
-    name = "access-type",
-    havingValue = "ORM"
-)
+@ConditionalOnProperty(prefix = "app.persistence", name = "access-type", havingValue = "ORM")
 public class OrmChatRepository implements ChatRepository {
 
     private final JpaChatRepository repository;

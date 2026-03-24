@@ -64,14 +64,7 @@ public class LinkUpdateScheduler {
                 return;
             }
 
-            botClient.postUpdate(
-                new LinkUpdate(
-                    link.id(),
-                    link.url().toString(),
-                    "Изменения обнаружены.",
-                    chatIds
-                )
-            );
+            botClient.postUpdate(new LinkUpdate(link.id(), link.url().toString(), "Изменения обнаружены.", chatIds));
 
             log.info("link_updated_notified url={} chats={}", link.url(), chatIds.size());
         } catch (Exception exception) {

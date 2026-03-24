@@ -13,11 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @RequiredArgsConstructor
-@ConditionalOnProperty(
-    prefix = "app.persistence",
-    name = "access-type",
-    havingValue = "ORM"
-)
+@ConditionalOnProperty(prefix = "app.persistence", name = "access-type", havingValue = "ORM")
 public class OrmTagRepository implements TagRepository {
 
     private final JpaSubscriptionRepository subscriptionRepository;
@@ -26,9 +22,8 @@ public class OrmTagRepository implements TagRepository {
     @Override
     @Transactional
     public void replaceTags(long subscriptionId, List<String> tags) {
-        SubscriptionEntity subscription = subscriptionRepository
-            .findById(subscriptionId)
-            .orElseThrow();
+        SubscriptionEntity subscription =
+                subscriptionRepository.findById(subscriptionId).orElseThrow();
 
         subscription.getTags().clear();
 
@@ -42,9 +37,8 @@ public class OrmTagRepository implements TagRepository {
     @Override
     @Transactional
     public void addTag(long subscriptionId, String tag) {
-        SubscriptionEntity subscription = subscriptionRepository
-            .findById(subscriptionId)
-            .orElseThrow();
+        SubscriptionEntity subscription =
+                subscriptionRepository.findById(subscriptionId).orElseThrow();
 
         subscription.getTags().add(resolveTag(tag));
         subscriptionRepository.save(subscription);
@@ -53,9 +47,8 @@ public class OrmTagRepository implements TagRepository {
     @Override
     @Transactional
     public void removeTag(long subscriptionId, String tag) {
-        SubscriptionEntity subscription = subscriptionRepository
-            .findById(subscriptionId)
-            .orElseThrow();
+        SubscriptionEntity subscription =
+                subscriptionRepository.findById(subscriptionId).orElseThrow();
 
         subscription.getTags().removeIf(entity -> entity.getName().equals(tag));
         subscriptionRepository.save(subscription);
@@ -64,23 +57,17 @@ public class OrmTagRepository implements TagRepository {
     @Override
     @Transactional(readOnly = true)
     public List<String> findTags(long subscriptionId) {
-        SubscriptionEntity subscription = subscriptionRepository
-            .findById(subscriptionId)
-            .orElseThrow();
+        SubscriptionEntity subscription =
+                subscriptionRepository.findById(subscriptionId).orElseThrow();
 
-        return subscription.getTags()
-            .stream()
-            .map(TagEntity::getName)
-            .sorted()
-            .toList();
+        return subscription.getTags().stream().map(TagEntity::getName).sorted().toList();
     }
 
     private TagEntity resolveTag(String name) {
-        return tagRepository.findByName(name)
-            .orElseGet(() -> {
-                TagEntity entity = new TagEntity();
-                entity.setName(name);
-                return tagRepository.save(entity);
-            });
+        return tagRepository.findByName(name).orElseGet(() -> {
+            TagEntity entity = new TagEntity();
+            entity.setName(name);
+            return tagRepository.save(entity);
+        });
     }
 }

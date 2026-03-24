@@ -7,11 +7,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.jdbc.core.simple.JdbcClient;
 
 @Configuration
-@ConditionalOnProperty(
-    prefix = "app.persistence",
-    name = "access-type",
-    havingValue = "SQL"
-)
+@ConditionalOnProperty(prefix = "app.persistence", name = "access-type", havingValue = "SQL")
 public class SqlPersistenceConfiguration {
 
     @Bean

@@ -9,7 +9,7 @@ spring:
     import: optional:file:.env[.properties],optional:file:../.env[.properties]
 
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/linktracker}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/linktracker}
     username: ${SPRING_DATASOURCE_USERNAME:postgres}
     password: ${SPRING_DATASOURCE_PASSWORD:root}
     driver-class-name: org.postgresql.Driver
@@ -31,7 +31,7 @@ app:
     access-type: ${APP_PERSISTENCE_ACCESS_TYPE:SQL}
 
   bot:
-    base-url: ${APP_BOT_BASE_URL:http://localhost:8080}
+    base-url: ${APP_BOT_BASE_URL:http://localhost:8083}
 
   github:
     base-url: ${APP_GITHUB_BASE_URL:https://api.github.com}

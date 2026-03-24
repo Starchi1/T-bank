@@ -10,11 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @RequiredArgsConstructor
-@ConditionalOnProperty(
-    prefix = "app.persistence",
-    name = "access-type",
-    havingValue = "SQL"
-)
+@ConditionalOnProperty(prefix = "app.persistence", name = "access-type", havingValue = "SQL")
 public class SqlFilterRepository implements FilterRepository {
 
     private final JdbcClient jdbcClient;
@@ -25,9 +21,7 @@ public class SqlFilterRepository implements FilterRepository {
         jdbcClient.sql("""
                 delete from subscription_filters
                 where subscription_id = :subscriptionId
-                """)
-            .param("subscriptionId", subscriptionId)
-            .update();
+                """).param("subscriptionId", subscriptionId).update();
 
         for (String filter : filters) {
             addFilter(subscriptionId, filter);
@@ -41,53 +35,52 @@ public class SqlFilterRepository implements FilterRepository {
                 insert into filters(name)
                 values (:name)
                 on conflict (name) do nothing
-                """)
-            .param("name", filter)
-            .update();
+                """).param("name", filter).update();
 
-        Long filterId = jdbcClient.sql("""
+        Long filterId =
+                jdbcClient.sql("""
                 select id
                 from filters
                 where name = :name
-                """)
-            .param("name", filter)
-            .query(Long.class)
-            .single();
+                """).param("name", filter).query(Long.class).single();
 
-        jdbcClient.sql("""
+        jdbcClient
+                .sql("""
                 insert into subscription_filters(subscription_id, filter_id)
                 values (:subscriptionId, :filterId)
                 on conflict do nothing
                 """)
-            .param("subscriptionId", subscriptionId)
-            .param("filterId", filterId)
-            .update();
+                .param("subscriptionId", subscriptionId)
+                .param("filterId", filterId)
+                .update();
     }
 
     @Override
     @Transactional
     public void removeFilter(long subscriptionId, String filter) {
-        jdbcClient.sql("""
+        jdbcClient
+                .sql("""
                 delete from subscription_filters
                 where subscription_id = :subscriptionId
                   and filter_id = (select id from filters where name = :name)
                 """)
-            .param("subscriptionId", subscriptionId)
-            .param("name", filter)
-            .update();
+                .param("subscriptionId", subscriptionId)
+                .param("name", filter)
+                .update();
     }
 
     @Override
     public List<String> findFilters(long subscriptionId) {
-        return jdbcClient.sql("""
+        return jdbcClient
+                .sql("""
                 select f.name
                 from subscription_filters sf
                 join filters f on f.id = sf.filter_id
                 where sf.subscription_id = :subscriptionId
                 order by f.name
                 """)
-            .param("subscriptionId", subscriptionId)
-            .query(String.class)
-            .list();
+                .param("subscriptionId", subscriptionId)
+                .query(String.class)
+                .list();
     }
 }

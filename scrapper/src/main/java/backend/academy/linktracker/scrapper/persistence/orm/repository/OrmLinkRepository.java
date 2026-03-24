@@ -16,11 +16,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 @RequiredArgsConstructor
-@ConditionalOnProperty(
-    prefix = "app.persistence",
-    name = "access-type",
-    havingValue = "ORM"
-)
+@ConditionalOnProperty(prefix = "app.persistence", name = "access-type", havingValue = "ORM")
 public class OrmLinkRepository implements LinkRepository {
 
     private final JpaLinkRepository repository;
@@ -67,20 +63,13 @@ public class OrmLinkRepository implements LinkRepository {
     public List<Link> findPage(int limit, int offset) {
         int page = offset / limit;
 
-        return repository.findAll(
-                PageRequest.of(page, limit, Sort.by(Sort.Direction.ASC, "id"))
-            )
-            .stream()
-            .map(this::toDomain)
-            .toList();
+        return repository.findAll(PageRequest.of(page, limit, Sort.by(Sort.Direction.ASC, "id"))).stream()
+                .map(this::toDomain)
+                .toList();
     }
 
     private Link toDomain(LinkEntity entity) {
         return new Link(
-            entity.getId(),
-            URI.create(entity.getUrl()),
-            entity.getLastUpdatedAt(),
-            entity.getLastCheckedAt()
-        );
+                entity.getId(), URI.create(entity.getUrl()), entity.getLastUpdatedAt(), entity.getLastCheckedAt());
     }
 }

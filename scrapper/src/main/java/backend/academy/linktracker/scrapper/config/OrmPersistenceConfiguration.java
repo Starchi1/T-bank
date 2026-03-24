@@ -1,4 +1,3 @@
 package backend.academy.linktracker.scrapper.config;
 
-public class OrmPersistenceConfiguration {
-}
+public class OrmPersistenceConfiguration {}

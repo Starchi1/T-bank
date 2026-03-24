@@ -12,9 +12,8 @@ public class HttpLinkParser {
             URI uri = URI.create(rawValue.trim());
             String scheme = uri.getScheme();
 
-            boolean validScheme = scheme != null
-                && ("http".equalsIgnoreCase(scheme)
-                || "https".equalsIgnoreCase(scheme));
+            boolean validScheme =
+                    scheme != null && ("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme));
 
             if (!validScheme || uri.getHost() == null) {
                 throw new BadRequestException("Некорректная ссылка");

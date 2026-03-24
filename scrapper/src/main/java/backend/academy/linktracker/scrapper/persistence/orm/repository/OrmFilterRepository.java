@@ -13,11 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 @RequiredArgsConstructor
-@ConditionalOnProperty(
-    prefix = "app.persistence",
-    name = "access-type",
-    havingValue = "ORM"
-)
+@ConditionalOnProperty(prefix = "app.persistence", name = "access-type", havingValue = "ORM")
 public class OrmFilterRepository implements FilterRepository {
 
     private final JpaSubscriptionRepository subscriptionRepository;
@@ -26,9 +22,8 @@ public class OrmFilterRepository implements FilterRepository {
     @Override
     @Transactional
     public void replaceFilters(long subscriptionId, List<String> filters) {
-        SubscriptionEntity subscription = subscriptionRepository
-            .findById(subscriptionId)
-            .orElseThrow();
+        SubscriptionEntity subscription =
+                subscriptionRepository.findById(subscriptionId).orElseThrow();
 
         subscription.getFilters().clear();
 
@@ -42,9 +37,8 @@ public class OrmFilterRepository implements FilterRepository {
     @Override
     @Transactional
     public void addFilter(long subscriptionId, String filter) {
-        SubscriptionEntity subscription = subscriptionRepository
-            .findById(subscriptionId)
-            .orElseThrow();
+        SubscriptionEntity subscription =
+                subscriptionRepository.findById(subscriptionId).orElseThrow();
 
         subscription.getFilters().add(resolveFilter(filter));
         subscriptionRepository.save(subscription);
@@ -53,9 +47,8 @@ public class OrmFilterRepository implements FilterRepository {
     @Override
     @Transactional
     public void removeFilter(long subscriptionId, String filter) {
-        SubscriptionEntity subscription = subscriptionRepository
-            .findById(subscriptionId)
-            .orElseThrow();
+        SubscriptionEntity subscription =
+                subscriptionRepository.findById(subscriptionId).orElseThrow();
 
         subscription.getFilters().removeIf(entity -> entity.getName().equals(filter));
         subscriptionRepository.save(subscription);
@@ -64,23 +57,20 @@ public class OrmFilterRepository implements FilterRepository {
     @Override
     @Transactional(readOnly = true)
     public List<String> findFilters(long subscriptionId) {
-        SubscriptionEntity subscription = subscriptionRepository
-            .findById(subscriptionId)
-            .orElseThrow();
+        SubscriptionEntity subscription =
+                subscriptionRepository.findById(subscriptionId).orElseThrow();
 
-        return subscription.getFilters()
-            .stream()
-            .map(FilterEntity::getName)
-            .sorted()
-            .toList();
+        return subscription.getFilters().stream()
+                .map(FilterEntity::getName)
+                .sorted()
+                .toList();
     }
 
     private FilterEntity resolveFilter(String name) {
-        return filterRepository.findByName(name)
-            .orElseGet(() -> {
-                FilterEntity entity = new FilterEntity();
-                entity.setName(name);
-                return filterRepository.save(entity);
-            });
+        return filterRepository.findByName(name).orElseGet(() -> {
+            FilterEntity entity = new FilterEntity();
+            entity.setName(name);
+            return filterRepository.save(entity);
+        });
     }
 }

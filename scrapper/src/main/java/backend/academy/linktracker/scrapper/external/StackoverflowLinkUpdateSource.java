@@ -10,9 +10,7 @@ public class StackoverflowLinkUpdateSource implements LinkUpdateSource {
 
     private final StackoverflowClient stackoverflowClient;
 
-    public StackoverflowLinkUpdateSource(
-        StackoverflowClient stackoverflowClient
-    ) {
+    public StackoverflowLinkUpdateSource(StackoverflowClient stackoverflowClient) {
         this.stackoverflowClient = stackoverflowClient;
     }
 
@@ -23,19 +21,16 @@ public class StackoverflowLinkUpdateSource implements LinkUpdateSource {
 
     @Override
     public Optional<Instant> fetchLastUpdated(URI uri) {
-        return parseQuestion(uri)
-            .flatMap(stackoverflowClient::fetchLastActivity);
+        return parseQuestion(uri).flatMap(stackoverflowClient::fetchLastActivity);
     }
 
     private Optional<Long> parseQuestion(URI uri) {
-        if (uri.getHost() == null
-            || !uri.getHost().toLowerCase().contains("stackoverflow.com")) {
+        if (uri.getHost() == null || !uri.getHost().toLowerCase().contains("stackoverflow.com")) {
             return Optional.empty();
         }
 
-        String[] segments = uri.getPath() == null
-            ? new String[0]
-            : uri.getPath().split("/");
+        String[] segments =
+                uri.getPath() == null ? new String[0] : uri.getPath().split("/");
 
         if (segments.length >= 3 && "questions".equals(segments[1])) {
             return parseLong(segments[2]);

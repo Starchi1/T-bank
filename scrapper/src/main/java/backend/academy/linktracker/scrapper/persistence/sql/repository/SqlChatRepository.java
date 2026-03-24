@@ -8,11 +8,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 @RequiredArgsConstructor
-@ConditionalOnProperty(
-    prefix = "app.persistence",
-    name = "access-type",
-    havingValue = "SQL"
-)
+@ConditionalOnProperty(prefix = "app.persistence", name = "access-type", havingValue = "SQL")
 public class SqlChatRepository implements ChatRepository {
 
     private final JdbcClient jdbcClient;
@@ -21,10 +17,7 @@ public class SqlChatRepository implements ChatRepository {
     public boolean exists(long chatId) {
         return jdbcClient.sql("""
                 select exists(select 1 from chats where id = :id)
-                """)
-            .param("id", chatId)
-            .query(Boolean.class)
-            .single();
+                """).param("id", chatId).query(Boolean.class).single();
     }
 
     @Override
@@ -32,9 +25,7 @@ public class SqlChatRepository implements ChatRepository {
         jdbcClient.sql("""
                 insert into chats(id)
                 values (:id)
-                """)
-            .param("id", chatId)
-            .update();
+                """).param("id", chatId).update();
     }
 
     @Override
@@ -42,8 +33,6 @@ public class SqlChatRepository implements ChatRepository {
         jdbcClient.sql("""
                 delete from chats
                 where id = :id
-                """)
-            .param("id", chatId)
-            .update();
+                """).param("id", chatId).update();
     }
 }

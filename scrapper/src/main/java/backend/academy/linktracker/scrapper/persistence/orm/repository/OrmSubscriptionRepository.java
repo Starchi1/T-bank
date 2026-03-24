@@ -18,11 +18,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 @RequiredArgsConstructor
-@ConditionalOnProperty(
-    prefix = "app.persistence",
-    name = "access-type",
-    havingValue = "ORM"
-)
+@ConditionalOnProperty(prefix = "app.persistence", name = "access-type", havingValue = "ORM")
 public class OrmSubscriptionRepository implements SubscriptionRepository {
 
     private final JpaSubscriptionRepository subscriptionRepository;
@@ -47,48 +43,40 @@ public class OrmSubscriptionRepository implements SubscriptionRepository {
         SubscriptionEntity saved = subscriptionRepository.save(entity);
 
         return new Subscription(
-            saved.getId(),
-            saved.getChat().getId(),
-            saved.getLink().getId(),
-            saved.getCreatedAt()
-        );
+                saved.getId(), saved.getChat().getId(), saved.getLink().getId(), saved.getCreatedAt());
     }
 
     @Override
     public void delete(long chatId, long linkId) {
-        subscriptionRepository.findByChat_IdAndLink_Id(chatId, linkId)
-            .ifPresent(subscriptionRepository::delete);
+        subscriptionRepository.findByChat_IdAndLink_Id(chatId, linkId).ifPresent(subscriptionRepository::delete);
     }
 
     @Override
     public Optional<Subscription> findByChatIdAndLinkId(long chatId, long linkId) {
-        return subscriptionRepository.findByChat_IdAndLink_Id(chatId, linkId)
-            .map(entity -> new Subscription(
-                entity.getId(),
-                entity.getChat().getId(),
-                entity.getLink().getId(),
-                entity.getCreatedAt()
-            ));
+        return subscriptionRepository
+                .findByChat_IdAndLink_Id(chatId, linkId)
+                .map(entity -> new Subscription(
+                        entity.getId(),
+                        entity.getChat().getId(),
+                        entity.getLink().getId(),
+                        entity.getCreatedAt()));
     }
 
     @Override
     public List<SubscriptionView> findByChatId(long chatId) {
-        return subscriptionRepository.findByChat_IdOrderById(chatId)
-            .stream()
-            .map(entity -> new SubscriptionView(
-                entity.getId(),
-                entity.getLink().getId(),
-                entity.getLink().getUrl()
-            ))
-            .toList();
+        return subscriptionRepository.findByChat_IdOrderById(chatId).stream()
+                .map(entity -> new SubscriptionView(
+                        entity.getId(),
+                        entity.getLink().getId(),
+                        entity.getLink().getUrl()))
+                .toList();
     }
 
     @Override
     public List<Long> findChatIdsByLinkId(long linkId) {
-        return subscriptionRepository.findByLink_Id(linkId)
-            .stream()
-            .map(entity -> entity.getChat().getId())
-            .sorted()
-            .toList();
+        return subscriptionRepository.findByLink_Id(linkId).stream()
+                .map(entity -> entity.getChat().getId())
+                .sorted()
+                .toList();
     }
 }

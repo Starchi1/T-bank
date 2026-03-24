@@ -15,8 +15,8 @@ public class LinkMetadataService {
 
     public Optional<Instant> fetchLastUpdated(URI uri) {
         return sources.stream()
-            .filter(source -> source.supports(uri))
-            .findFirst()
-            .flatMap(source -> source.fetchLastUpdated(uri));
+                .filter(source -> source.supports(uri))
+                .findFirst()
+                .flatMap(source -> source.fetchLastUpdated(uri));
     }
 }

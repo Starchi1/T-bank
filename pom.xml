@@ -12,7 +12,7 @@
 
     <groupId>backend.academy.link-tracker</groupId>
     <artifactId>parent</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>${revision}</version>
     <packaging>pom</packaging>
     <name>link-tracker-parent</name>
 
@@ -39,7 +39,7 @@
     </scm>
 
     <properties>
-
+        <revision>0.0.1</revision>
 
         <java.version>25</java.version>
         <maven.version>3.9.12</maven.version>
@@ -122,6 +122,11 @@
                 <groupId>com.google.guava</groupId>
                 <artifactId>guava</artifactId>
                 <version>${guava.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.google.errorprone</groupId>
+                <artifactId>error_prone_annotations</artifactId>
+                <version>2.41.0</version>
             </dependency>
             <dependency>
                 <groupId>org.apache.commons</groupId>
@@ -308,6 +313,9 @@
                         <rulesets>
                             <ruleset>pmd.xml</ruleset>
                         </rulesets>
+                        <excludeRoots>
+                            <excludeRoot>${project.build.directory}/generated-sources/protobuf</excludeRoot>
+                        </excludeRoots>
                     </configuration>
                     <dependencies>
                         <dependency>
@@ -369,7 +377,6 @@
                             <path>
                                 <groupId>org.projectlombok</groupId>
                                 <artifactId>lombok</artifactId>
-                                <version>${lombok.version}</version>
                             </path>
                             <path>
                                 <groupId>org.springframework.boot</groupId>

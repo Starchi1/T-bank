@@ -38,10 +38,9 @@ public class LinkService {
     public ListLinksResponse list(long chatId) {
         chatService.ensureExists(chatId);
 
-        List<LinkResponse> links = subscriptionRepository.findByChatId(chatId)
-            .stream()
-            .map(this::toResponse)
-            .toList();
+        List<LinkResponse> links = subscriptionRepository.findByChatId(chatId).stream()
+                .map(this::toResponse)
+                .toList();
 
         return new ListLinksResponse(links, links.size());
     }
@@ -52,13 +51,10 @@ public class LinkService {
 
         URI uri = httpLinkParser.parse(request.link());
 
-        Link link = linkRepository.findByUrl(uri)
-            .orElseGet(() -> {
-                Instant lastUpdated = metadataService
-                    .fetchLastUpdated(uri)
-                    .orElse(Instant.now());
-                return linkRepository.create(uri, lastUpdated);
-            });
+        Link link = linkRepository.findByUrl(uri).orElseGet(() -> {
+            Instant lastUpdated = metadataService.fetchLastUpdated(uri).orElse(Instant.now());
+            return linkRepository.create(uri, lastUpdated);
+        });
 
         if (subscriptionRepository.exists(chatId, link.id())) {
             throw new LinkAlreadyTrackedException("Ссылка уже отслеживается");
@@ -72,12 +68,7 @@ public class LinkService {
         tagRepository.replaceTags(subscription.id(), tags);
         filterRepository.replaceFilters(subscription.id(), filters);
 
-        return new LinkResponse(
-            link.id(),
-            link.url().toString(),
-            tags,
-            filters
-        );
+        return new LinkResponse(link.id(), link.url().toString(), tags, filters);
     }
 
     @Transactional
@@ -86,12 +77,11 @@ public class LinkService {
 
         URI uri = httpLinkParser.parse(request.link());
 
-        Link link = linkRepository.findByUrl(uri)
-            .orElseThrow(() -> new LinkNotFoundException("Ссылка не найдена"));
+        Link link = linkRepository.findByUrl(uri).orElseThrow(() -> new LinkNotFoundException("Ссылка не найдена"));
 
         Subscription subscription = subscriptionRepository
-            .findByChatIdAndLinkId(chatId, link.id())
-            .orElseThrow(() -> new LinkNotFoundException("Ссылка не найдена"));
+                .findByChatIdAndLinkId(chatId, link.id())
+                .orElseThrow(() -> new LinkNotFoundException("Ссылка не найдена"));
 
         List<String> tags = tagRepository.findTags(subscription.id());
         List<String> filters = filterRepository.findFilters(subscription.id());
@@ -102,24 +92,14 @@ public class LinkService {
             linkRepository.delete(link.id());
         }
 
-        return new LinkResponse(
-            link.id(),
-            link.url().toString(),
-            tags,
-            filters
-        );
+        return new LinkResponse(link.id(), link.url().toString(), tags, filters);
     }
 
     private LinkResponse toResponse(SubscriptionView view) {
         List<String> tags = tagRepository.findTags(view.subscriptionId());
         List<String> filters = filterRepository.findFilters(view.subscriptionId());
 
-        return new LinkResponse(
-            view.linkId(),
-            view.url(),
-            tags,
-            filters
-        );
+        return new LinkResponse(view.linkId(), view.url(), tags, filters);
     }
 
     private List<String> normalize(List<String> values) {
@@ -128,9 +108,9 @@ public class LinkService {
         }
 
         return values.stream()
-            .filter(value -> value != null && !value.isBlank())
-            .map(String::trim)
-            .distinct()
-            .toList();
+                .filter(value -> value != null && !value.isBlank())
+                .map(String::trim)
+                .distinct()
+                .toList();
     }
 }
