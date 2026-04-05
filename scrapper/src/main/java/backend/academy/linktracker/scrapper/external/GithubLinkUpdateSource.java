@@ -2,6 +2,7 @@ package backend.academy.linktracker.scrapper.external;
 
 import java.net.URI;
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Component;
 
@@ -20,8 +21,15 @@ public class GithubLinkUpdateSource implements LinkUpdateSource {
     }
 
     @Override
-    public Optional<Instant> fetchLastUpdated(URI uri) {
-        return parseGithub(uri).flatMap(ref -> githubClient.fetchUpdatedAt(ref.owner(), ref.repo()));
+    public Optional<Instant> fetchLatestEventTime(URI uri) {
+        return parseGithub(uri).flatMap(ref -> githubClient.fetchLatestEventTime(ref.owner(), ref.repo()));
+    }
+
+    @Override
+    public List<ExternalUpdate> fetchUpdatesSince(URI uri, Instant since) {
+        return parseGithub(uri)
+                .map(ref -> githubClient.fetchUpdatesSince(ref.owner(), ref.repo(), since))
+                .orElse(List.of());
     }
 
     private Optional<GithubRef> parseGithub(URI uri) {

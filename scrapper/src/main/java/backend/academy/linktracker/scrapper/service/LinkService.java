@@ -52,7 +52,7 @@ public class LinkService {
         URI uri = httpLinkParser.parse(request.link());
 
         Link link = linkRepository.findByUrl(uri).orElseGet(() -> {
-            Instant lastUpdated = metadataService.fetchLastUpdated(uri).orElse(Instant.now());
+            Instant lastUpdated = metadataService.fetchLatestEventTime(uri).orElse(Instant.now());
             return linkRepository.create(uri, lastUpdated);
         });
 

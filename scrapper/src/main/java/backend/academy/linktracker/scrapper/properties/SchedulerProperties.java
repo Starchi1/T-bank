@@ -1,5 +1,7 @@
 package backend.academy.linktracker.scrapper.properties;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import java.time.Duration;
 import java.time.temporal.ChronoUnit;
@@ -22,4 +24,12 @@ public class SchedulerProperties {
     @NotNull
     @DurationUnit(ChronoUnit.MILLIS)
     private Duration interval = Duration.ofSeconds(30);
+
+    @Min(50)
+    @Max(500)
+    private int batchSize = 100;
+
+    @Min(1)
+    @Max(32)
+    private int threads = 4;
 }
