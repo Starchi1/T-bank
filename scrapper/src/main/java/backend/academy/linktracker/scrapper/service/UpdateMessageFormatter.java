@@ -8,20 +8,20 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class UpdateMessageFormatter {
-
     private static final DateTimeFormatter FORMATTER =
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss 'UTC'").withZone(ZoneOffset.UTC);
 
     public String format(ExternalUpdate update) {
         return """
-                Новое обновление по отслеживаемой ссылке
-                Тип: %s
-                Заголовок: %s
-                Автор: %s
-                Время: %s
-                Превью: %s
-                Ссылка: %s
-                """.formatted(
+            Новое обновление по отслеживаемой ссылке
+
+            Тип: %s
+            Заголовок: %s
+            Автор: %s
+            Время: %s
+            Превью: %s
+            Ссылка: %s
+            """.formatted(
                         typeLabel(update.type()),
                         safe(update.title()),
                         safe(update.author()),

@@ -1,7 +1,6 @@
 package backend.academy.linktracker.scrapper.util;
 
 public final class PreviewUtils {
-
     private static final int PREVIEW_LIMIT = 200;
 
     private PreviewUtils() {}
@@ -25,11 +24,7 @@ public final class PreviewUtils {
             return "Описание отсутствует";
         }
 
-        if (cleaned.length() <= PREVIEW_LIMIT) {
-            return cleaned;
-        }
-
-        return cleaned.substring(0, PREVIEW_LIMIT) + "...";
+        return cleaned.length() <= PREVIEW_LIMIT ? cleaned : cleaned.substring(0, PREVIEW_LIMIT);
     }
 
     private static String stripHtml(String value) {

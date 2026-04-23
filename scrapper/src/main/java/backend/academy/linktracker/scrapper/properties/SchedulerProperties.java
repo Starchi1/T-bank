@@ -11,8 +11,10 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.convert.DurationUnit;
+import org.springframework.stereotype.Component;
 import org.springframework.validation.annotation.Validated;
 
+@Component("schedulerProperties")
 @ConfigurationProperties(prefix = "app.scheduler")
 @Validated
 @Getter
@@ -20,7 +22,6 @@ import org.springframework.validation.annotation.Validated;
 @EqualsAndHashCode
 @NoArgsConstructor
 public class SchedulerProperties {
-
     @NotNull
     @DurationUnit(ChronoUnit.MILLIS)
     private Duration interval = Duration.ofSeconds(30);

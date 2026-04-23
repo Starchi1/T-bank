@@ -28,8 +28,8 @@ public class StackoverflowLinkUpdateSource implements LinkUpdateSource {
     @Override
     public List<ExternalUpdate> fetchUpdatesSince(URI uri, Instant since) {
         return parseQuestion(uri)
-            .map(questionId -> stackoverflowClient.fetchUpdatesSince(questionId, since))
-            .orElse(List.of());
+                .map(questionId -> stackoverflowClient.fetchUpdatesSince(questionId, since))
+                .orElse(List.of());
     }
 
     private Optional<Long> parseQuestion(URI uri) {
@@ -37,7 +37,8 @@ public class StackoverflowLinkUpdateSource implements LinkUpdateSource {
             return Optional.empty();
         }
 
-        String[] segments = uri.getPath() == null ? new String[0] : uri.getPath().split("/");
+        String[] segments =
+                uri.getPath() == null ? new String[0] : uri.getPath().split("/");
 
         if (segments.length >= 3 && "questions".equals(segments[1])) {
             return parseLong(segments[2]);

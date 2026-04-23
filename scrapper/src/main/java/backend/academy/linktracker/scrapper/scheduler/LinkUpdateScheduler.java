@@ -29,7 +29,6 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class LinkUpdateScheduler {
-
     private final LinkRepository linkRepository;
     private final SubscriptionRepository subscriptionRepository;
     private final LinkCheckService linkCheckService;
@@ -38,7 +37,7 @@ public class LinkUpdateScheduler {
     private final SchedulerProperties schedulerProperties;
     private final ExecutorService schedulerExecutor;
 
-    @Scheduled(fixedDelayString = "${app.scheduler.interval:PT30S}")
+    @Scheduled(fixedDelayString = "#{@schedulerProperties.interval.toMillis()}")
     public void tick() {
         int offset = 0;
         Map<Long, List<String>> failedByChat = new HashMap<>();
@@ -52,7 +51,7 @@ public class LinkUpdateScheduler {
             List<LinkCheckResult> results = processBatch(links);
 
             for (LinkCheckResult result : results) {
-                linkRepository.updateLastChecked(result.link().id(), Instant.now());
+                linkRepository.updateLastChecked(result.link().id(), result.checkedAt());
 
                 if (result.error() != null) {
                     collectFailure(result.link(), failedByChat);
@@ -80,10 +79,14 @@ public class LinkUpdateScheduler {
 
         try {
             List<Future<LinkCheckResult>> futures = schedulerExecutor.invokeAll(tasks);
-            List<LinkCheckResult> results = new ArrayList<>();
+            List<LinkCheckResult> results = new ArrayList<>(futures.size());
 
             for (Future<LinkCheckResult> future : futures) {
-                results.add(future.get());
+                try {
+                    results.add(future.get());
+                } catch (Exception exception) {
+                    log.warn("scheduler_link_future_failed", exception);
+                }
             }
 
             return results;
@@ -134,7 +137,6 @@ public class LinkUpdateScheduler {
 
     private void collectFailure(Link link, Map<Long, List<String>> failedByChat) {
         List<Long> chatIds = subscriptionRepository.findChatIdsByLinkId(link.id());
-
         for (Long chatId : chatIds) {
             failedByChat
                     .computeIfAbsent(chatId, ignored -> new ArrayList<>())
@@ -152,7 +154,7 @@ public class LinkUpdateScheduler {
                             .collect(Collectors.joining("\n"));
 
             try {
-                updateSender.send(new LinkUpdate(0L, "", body, List.of(entry.getKey())));
+                updateSender.sendFailureReport(entry.getKey(), body);
             } catch (Exception exception) {
                 log.warn("failure_report_send_failed chatId={}", entry.getKey(), exception);
             }

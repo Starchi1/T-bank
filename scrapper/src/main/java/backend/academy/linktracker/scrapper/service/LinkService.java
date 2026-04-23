@@ -25,7 +25,6 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @RequiredArgsConstructor
 public class LinkService {
-
     private final LinkRepository linkRepository;
     private final SubscriptionRepository subscriptionRepository;
     private final TagRepository tagRepository;
@@ -98,7 +97,6 @@ public class LinkService {
     private LinkResponse toResponse(SubscriptionView view) {
         List<String> tags = tagRepository.findTags(view.subscriptionId());
         List<String> filters = filterRepository.findFilters(view.subscriptionId());
-
         return new LinkResponse(view.linkId(), view.url(), tags, filters);
     }
 

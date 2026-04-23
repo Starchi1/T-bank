@@ -16,7 +16,6 @@ import org.springframework.stereotype.Repository;
 @RequiredArgsConstructor
 @ConditionalOnProperty(prefix = "app.persistence", name = "access-type", havingValue = "SQL")
 public class SqlSubscriptionRepository implements SubscriptionRepository {
-
     private final JdbcClient jdbcClient;
 
     @Override
@@ -37,6 +36,8 @@ public class SqlSubscriptionRepository implements SubscriptionRepository {
 
     @Override
     public Subscription create(long chatId, long linkId) {
+        Instant createdAt = Instant.now();
+
         Long id = jdbcClient
                 .sql("""
                 insert into subscriptions(chat_id, link_id, created_at)
@@ -45,11 +46,11 @@ public class SqlSubscriptionRepository implements SubscriptionRepository {
                 """)
                 .param("chatId", chatId)
                 .param("linkId", linkId)
-                .param("createdAt", Timestamp.from(Instant.now()))
+                .param("createdAt", Timestamp.from(createdAt))
                 .query(Long.class)
                 .single();
 
-        return new Subscription(id, chatId, linkId, Instant.now());
+        return new Subscription(id, chatId, linkId, createdAt);
     }
 
     @Override

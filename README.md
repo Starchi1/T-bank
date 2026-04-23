@@ -71,22 +71,23 @@
 
 ### Основные сервисы
 
-    LinkService - бизнес-логика подписок
-    ChatService - работа с чатами
-    LinkCheckService - проверка изменений по ссылке
-    UpdateSender - абстракция отправки уведомлений
-    HttpUpdateSender - HTTP-реализация отправки уведомлений
-    UpdateMessageFormatter - форматирование сообщения пользователю
-    LinkUpdateScheduler - планировщик фоновой проверки ссылок
+        LinkService - бизнес-логика подписок
+        ChatService - работа с чатами
+        LinkCheckService - проверка изменений по ссылке
+        UpdateSender - абстракция отправки уведомлений
+        HttpUpdateSender - HTTP-реализация отправки уведомлений
+        UpdateMessageFormatter - форматирование сообщения пользователю
+        LinkUpdateScheduler - планировщик фоновой проверки ссылок
 
 ### Источники обновлений
 
-    GithubLinkUpdateSource
-    StackoverflowLinkUpdateSource
+        GithubLinkUpdateSource
+        StackoverflowLinkUpdateSource
 
 ### Работа с данными
 
 Поддержаны два режима доступа к БД:
 
-    SQL
-    ORM
+        SQL
+        ORM
+
