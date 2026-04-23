@@ -12,16 +12,14 @@ public class UpdateMessageFormatter {
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss 'UTC'").withZone(ZoneOffset.UTC);
 
     public String format(ExternalUpdate update) {
-        return """
-            Новое обновление по отслеживаемой ссылке
-
-            Тип: %s
-            Заголовок: %s
-            Автор: %s
-            Время: %s
-            Превью: %s
-            Ссылка: %s
-            """.formatted(
+        return ("Новое обновление по отслеживаемой ссылке%n%n"
+                        + "Тип: %s%n"
+                        + "Заголовок: %s%n"
+                        + "Автор: %s%n"
+                        + "Время: %s%n"
+                        + "Превью: %s%n"
+                        + "Ссылка: %s")
+                .formatted(
                         typeLabel(update.type()),
                         safe(update.title()),
                         safe(update.author()),
