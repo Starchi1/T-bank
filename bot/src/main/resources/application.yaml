@@ -1,13 +1,37 @@
 server:
-  port: 8080
+  port: 8083
 
 spring:
+  profiles:
+    active: dev
   application:
     name: bot
+  config:
+    import: optional:file:.env[.properties],optional:file:../.env[.properties]
 
 app:
   telegram:
-    url: https://api.telegram.org/bot
-    token: ${TELEGRAM_TOKEN} # Use env variable. DO NOT KEEP TOKEN HERE
-    update-listener-sleep: 1s
-    debug: false
+    token: ${APP_TELEGRAM_TOKEN}
+    url: ${APP_TELEGRAM_URL:https://api.telegram.org/bot}
+    update-listener-sleep: ${APP_TELEGRAM_UPDATE_LISTENER_SLEEP:1s}
+    debug: ${APP_TELEGRAM_DEBUG:false}
+
+  scrapper:
+    base-url: ${APP_SCRAPPER_BASE_URL:http://localhost:8081}
+  messages:
+    start: "Добро пожаловать! Используйте /help, чтобы посмотреть доступные команды."
+    unknown: "Неизвестная команда. Воспользуйтесь /help, чтобы посмотреть список доступных команд."
+    track-start: "Пришлите ссылку для отслеживания. Или /cancel для отмены."
+    track-ask-tags: "Теперь пришлите теги через запятую. Можно отправить '-' чтобы пропустить."
+    track-canceled: "Ок, отменил."
+    invalid-link: "Ссылка некорректна. Пришлите корректную ссылку с http/https."
+    already-tracked: "Ссылка уже отслеживается."
+    track-added: "Ссылка добавлена в отслеживание."
+    track-add-error: "Ошибка при добавлении ссылки."
+    untrack-usage: "Использование: /untrack <url>"
+    untrack-done: "Ссылка удалена из отслеживания."
+    untrack-not-found: "Ссылка не найдена в ваших подписках."
+    untrack-error: "Ошибка при удалении ссылки."
+    list-empty: "Список отслеживаемых ссылок пуст."
+    list-error: "Ошибка при получении списка."
+    chat-not-registered: "Чат не зарегистрирован. Выполните /start и повторите попытку."
