@@ -4,16 +4,13 @@ server:
 spring:
   application:
     name: scrapper
-
   config:
     import: optional:file:.env[.properties],optional:file:../.env[.properties]
-
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/linktracker}
     username: ${SPRING_DATASOURCE_USERNAME:postgres}
     password: ${SPRING_DATASOURCE_PASSWORD:root}
     driver-class-name: org.postgresql.Driver
-
   jpa:
     hibernate:
       ddl-auto: validate
@@ -21,14 +18,31 @@ spring:
     properties:
       hibernate:
         format_sql: true
-
   liquibase:
     enabled: true
     change-log: classpath:/migrations/master.xml
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092,localhost:9093,localhost:9094}
+    producer:
+      acks: all
+      retries: 10
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        enable.idempotence: true
+        delivery.timeout.ms: 30000
+        request.timeout.ms: 10000
 
 app:
   persistence:
     access-type: ${APP_PERSISTENCE_ACCESS_TYPE:SQL}
+
+  notifications:
+    transport: ${APP_NOTIFICATIONS_TRANSPORT:kafka}
+
+  kafka:
+    topics:
+      notifications: ${APP_KAFKA_TOPIC_NOTIFICATIONS:scrapper.link-updates}
 
   bot:
     base-url: ${APP_BOT_BASE_URL:http://localhost:8083}

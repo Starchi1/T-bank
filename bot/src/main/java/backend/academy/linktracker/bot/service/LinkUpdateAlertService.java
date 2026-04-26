@@ -8,11 +8,12 @@ import org.springframework.stereotype.Service;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class LinkUpdateAlertService {
+public class LinkUpdateAlertService implements BotUpdateReceiver {
 
     private final TelegramMessageSender telegramMessageSender;
 
-    public void send(LinkUpdate update) {
+    @Override
+    public void receive(LinkUpdate update) {
         String text = buildMessage(update);
 
         for (Long chatId : update.tgChatIds()) {
@@ -22,6 +23,10 @@ public class LinkUpdateAlertService {
                 log.warn("bot_update_send_failed chatId={} url={}", chatId, update.url(), e);
             }
         }
+    }
+
+    public void send(LinkUpdate update) {
+        receive(update);
     }
 
     private String buildMessage(LinkUpdate update) {

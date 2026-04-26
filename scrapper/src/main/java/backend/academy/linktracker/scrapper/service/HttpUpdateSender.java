@@ -4,10 +4,12 @@ import backend.academy.linktracker.scrapper.bot.client.BotClient;
 import backend.academy.linktracker.scrapper.bot.dto.LinkUpdate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
+@ConditionalOnProperty(prefix = "app.notifications", name = "transport", havingValue = "http")
 public class HttpUpdateSender implements UpdateSender {
     private final BotClient botClient;
 

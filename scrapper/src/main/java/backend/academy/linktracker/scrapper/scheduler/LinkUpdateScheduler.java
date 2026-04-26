@@ -137,6 +137,7 @@ public class LinkUpdateScheduler {
 
     private void collectFailure(Link link, Map<Long, List<String>> failedByChat) {
         List<Long> chatIds = subscriptionRepository.findChatIdsByLinkId(link.id());
+
         for (Long chatId : chatIds) {
             failedByChat
                     .computeIfAbsent(chatId, ignored -> new ArrayList<>())
