@@ -33,12 +33,20 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
 import org.wiremock.spring.EnableWireMock;
 
 @SpringBootTest
 @Import(TestcontainersConfiguration.class)
 @ActiveProfiles("test")
 @EnableWireMock
+@TestPropertySource(
+        properties = {
+            "app.telegram.token=test-token",
+            "app.telegram.url=http://localhost:${wiremock.server.port}/bot",
+            "app.telegram.update-listener-sleep=100ms",
+            "app.telegram.debug=false"
+        })
 class TelegramBotIntegrationTest implements WithAssertions {
 
     @Autowired
