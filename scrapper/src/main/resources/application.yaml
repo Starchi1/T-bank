@@ -5,9 +5,44 @@ spring:
   application:
     name: scrapper
 
+  config:
+    import: optional:file:.env[.properties],optional:file:../.env[.properties]
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/linktracker}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:root}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  liquibase:
+    enabled: true
+    change-log: classpath:/migrations/master.xml
+
 app:
-  stackoverflow:
-    key: ${STACKOVERFLOW_KEY} # Use env variable. DO NOT KEEP TOKEN HERE
-    access-token: ${STACKOVERFLOW_ACCESS_KEY} # Use env variable. DO NOT KEEP TOKEN HERE
+  persistence:
+    access-type: ${APP_PERSISTENCE_ACCESS_TYPE:SQL}
+
+  bot:
+    base-url: ${APP_BOT_BASE_URL:http://localhost:8083}
+
   github:
-    token: ${GITHUB_TOKEN} # Use env variable. DO NOT KEEP TOKEN HERE
+    base-url: ${APP_GITHUB_BASE_URL:https://api.github.com}
+    token: ${APP_GITHUB_TOKEN:}
+
+  stackoverflow:
+    base-url: ${APP_STACKOVERFLOW_BASE_URL:https://api.stackexchange.com/2.3}
+    key: ${APP_STACKOVERFLOW_KEY:}
+    access-token: ${APP_STACKOVERFLOW_ACCESS_TOKEN:}
+
+  scheduler:
+    interval: ${APP_SCHEDULER_INTERVAL:30s}
+    batch-size: ${APP_SCHEDULER_BATCH_SIZE:100}
+    threads: ${APP_SCHEDULER_THREADS:4}
